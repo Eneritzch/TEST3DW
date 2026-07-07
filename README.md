@@ -1,15 +1,15 @@
-# API GraphQL — Tienda de Videojuegos
+# API GraphQL — Biblioteca
 
 API desarrollada con **Node.js** y **Apollo Server** (GraphQL).
 
 ## Caso de estudio
 
-Tienda de videojuegos con dos entidades relacionadas:
+Biblioteca con dos entidades relacionadas:
 
-- **Videojuego**: título, género, plataforma, año, precio.
-- **Desarrolladora**: nombre, país, año de fundación.
+- **Libro**: título, género, editorial, año, páginas.
+- **Autor**: nombre, nacionalidad, año de nacimiento.
 
-Relación: una desarrolladora tiene muchos videojuegos, y cada videojuego pertenece a una desarrolladora (navegable en ambas direcciones).
+Relación: un autor tiene muchos libros, y cada libro pertenece a un autor (navegable en ambas direcciones).
 
 ## Arquitectura
 
@@ -20,23 +20,23 @@ src/
 ├── index.js                  Punto de entrada
 ├── server.js                 Configuración de Apollo Server
 ├── data/                     Fuente de datos (arreglos en memoria)
-│   ├── desarrolladoras.js
-│   └── videojuegos.js
+│   ├── autores.js
+│   └── libros.js
 ├── repositories/             Acceso a datos
-│   ├── desarrolladoraRepository.js
-│   └── videojuegoRepository.js
+│   ├── autorRepository.js
+│   └── libroRepository.js
 ├── services/                 Lógica de negocio (filtros, validaciones)
-│   ├── desarrolladoraService.js
-│   └── videojuegoService.js
+│   ├── autorService.js
+│   └── libroService.js
 └── graphql/
     ├── typeDefs/             Schema GraphQL modular por entidad
     │   ├── base.js
-    │   ├── desarrolladora.js
-    │   ├── videojuego.js
+    │   ├── autor.js
+    │   ├── libro.js
     │   └── index.js
     └── resolvers/            Resolvers modulares por entidad
-        ├── desarrolladoraResolvers.js
-        ├── videojuegoResolvers.js
+        ├── autorResolvers.js
+        ├── libroResolvers.js
         └── index.js
 ```
 
@@ -51,31 +51,31 @@ El servidor queda disponible en `http://localhost:4000/` — al abrirlo en el na
 
 ## Consultas de ejemplo
 
-### 1. Listar todos los videojuegos (solo determinados campos)
+### 1. Listar todos los libros (solo determinados campos)
 
 ```graphql
 {
-  videojuegos {
+  libros {
     titulo
     genero
-    precio
+    anio
   }
 }
 ```
 
-Para **agregar o quitar atributos**, basta con añadir o eliminar campos dentro de las llaves (por ejemplo agregar `anio` y `plataforma`, o quitar `precio`).
+Para **agregar o quitar atributos**, basta con añadir o eliminar campos dentro de las llaves (por ejemplo agregar `editorial` y `paginas`, o quitar `anio`).
 
 ### 2. Consultar un registro específico por id
 
 ```graphql
 {
-  videojuego(id: "5") {
+  libro(id: "5") {
     titulo
     genero
     anio
-    desarrolladora {
+    autor {
       nombre
-      pais
+      nacionalidad
     }
   }
 }
@@ -85,7 +85,7 @@ Para **agregar o quitar atributos**, basta con añadir o eliminar campos dentro 
 
 ```graphql
 {
-  videojuegos(genero: "RPG") {
+  libros(genero: "Fantasía") {
     titulo
     anio
   }
@@ -96,32 +96,32 @@ Otros filtros disponibles (se pueden combinar):
 
 ```graphql
 {
-  videojuegos(plataforma: "PC", anio: 2018) {
+  libros(editorial: "Tusquets", anio: 2002) {
     titulo
-    precio
+    paginas
   }
 }
 ```
 
-### 4. Filtrar desarrolladoras por país
+### 4. Filtrar autores por nacionalidad
 
 ```graphql
 {
-  desarrolladoras(pais: "Japón") {
+  autores(nacionalidad: "Reino Unido") {
     nombre
-    fundacion
+    nacimiento
   }
 }
 ```
 
-### 5. Relación inversa: una desarrolladora con sus videojuegos
+### 5. Relación inversa: un autor con sus libros
 
 ```graphql
 {
-  desarrolladora(id: "2") {
+  autor(id: "1") {
     nombre
-    pais
-    videojuegos {
+    nacionalidad
+    libros {
       titulo
       anio
     }
@@ -133,9 +133,9 @@ Otros filtros disponibles (se pueden combinar):
 
 ```graphql
 {
-  buscarVideojuegos(titulo: "mario") {
+  buscarLibros(titulo: "harry") {
     titulo
-    plataforma
+    editorial
   }
 }
 ```
@@ -144,13 +144,13 @@ Otros filtros disponibles (se pueden combinar):
 
 ```graphql
 mutation {
-  agregarVideojuego(
-    titulo: "Mario Kart 8 Deluxe"
-    genero: "Carreras"
-    plataforma: "Nintendo Switch"
-    anio: 2017
-    precio: 59.99
-    desarrolladoraId: "1"
+  agregarLibro(
+    titulo: "El otoño del patriarca"
+    genero: "Novela"
+    editorial: "Plaza & Janés"
+    anio: 1975
+    paginas: 271
+    autorId: "1"
   ) {
     id
     titulo
@@ -160,6 +160,6 @@ mutation {
 
 ```graphql
 mutation {
-  eliminarVideojuego(id: "3")
+  eliminarLibro(id: "3")
 }
 ```

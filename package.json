@@ -1,7 +1,7 @@
 {
-  "name": "api-videojuegos-graphql",
+  "name": "api-biblioteca-graphql",
   "version": "1.0.0",
-  "description": "API GraphQL de una tienda de videojuegos (Apollo Server + Node.js)",
+  "description": "API GraphQL de una biblioteca (Apollo Server + Node.js)",
   "type": "module",
   "main": "src/index.js",
   "scripts": {

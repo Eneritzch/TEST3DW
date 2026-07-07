@@ -1,14 +1,14 @@
-import { desarrolladoraResolvers } from "./desarrolladoraResolvers.js";
-import { videojuegoResolvers } from "./videojuegoResolvers.js";
+import { autorResolvers } from "./autorResolvers.js";
+import { libroResolvers } from "./libroResolvers.js";
 
 export const resolvers = {
   Query: {
-    ...desarrolladoraResolvers.Query,
-    ...videojuegoResolvers.Query
+    ...autorResolvers.Query,
+    ...libroResolvers.Query
   },
   Mutation: {
-    ...videojuegoResolvers.Mutation
+    ...libroResolvers.Mutation
   },
-  Desarrolladora: desarrolladoraResolvers.Desarrolladora,
-  Videojuego: videojuegoResolvers.Videojuego
+  Autor: autorResolvers.Autor,
+  Libro: libroResolvers.Libro
 };
